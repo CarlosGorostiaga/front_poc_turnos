@@ -1,0 +1,34 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="POC Turnos - Home">
+  <main class="min-h-screen flex items-center justify-center p-4">
+    <div class="max-w-md w-full space-y-8 text-center">
+      <div>
+        <h1 class="text-4xl font-bold text-gray-900 mb-2">
+          POC Turnos
+        </h1>
+        <p class="text-gray-600">
+          Sistema de gestión de turnos para publicadores
+        </p>
+      </div>
+
+      <div class="space-y-4">
+        <a
+          href="/admin/dashboard"
+          class="block w-full bg-blue-600 text-white rounded-lg px-6 py-4 font-semibold hover:bg-blue-700 transition"
+        >
+          Acceso Administrador
+        </a>
+
+        <a
+          href="/publicador/disponibilidad"
+          class="block w-full bg-green-600 text-white rounded-lg px-6 py-4 font-semibold hover:bg-green-700 transition"
+        >
+          Acceso Publicador
+        </a>
+      </div>
+    </div>
+  </main>
+</Layout>

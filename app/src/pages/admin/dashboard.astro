@@ -1,0 +1,200 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout title="Dashboard - Administrador">
+  <div class="min-h-screen bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <div class="flex items-center justify-between">
+          <h1 class="text-3xl font-bold text-gray-900">Dashboard Administrador</h1>
+          <a href="/" class="text-blue-600 hover:text-blue-800">← Volver al inicio</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="bg-white border-b">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex space-x-8">
+          <a href="/admin/dashboard" class="border-b-2 border-blue-500 py-4 px-3 text-blue-600 font-medium">
+            Dashboard
+          </a>
+          <a href="/admin/poc-dias" class="border-b-2 border-transparent py-4 px-3 text-gray-500 hover:text-gray-700 hover:border-gray-300">
+            POC Días
+          </a>
+          <a href="/admin/publicadores" class="border-b-2 border-transparent py-4 px-3 text-gray-500 hover:text-gray-700 hover:border-gray-300">
+            Publicadores
+          </a>
+          <a href="/admin/asignaciones" class="border-b-2 border-transparent py-4 px-3 text-gray-500 hover:text-gray-700 hover:border-gray-300">
+            Asignaciones
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <!-- Stats Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+        <div class="bg-white rounded-lg shadow p-6">
+          <div class="flex items-center">
+            <div class="flex-1">
+              <p class="text-sm font-medium text-gray-600">Total Publicadores</p>
+              <p class="text-3xl font-bold text-gray-900" id="total-publicadores">-</p>
+            </div>
+            <div class="bg-blue-100 rounded-full p-3">
+              <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-lg shadow p-6">
+          <div class="flex items-center">
+            <div class="flex-1">
+              <p class="text-sm font-medium text-gray-600">Matrimonios</p>
+              <p class="text-3xl font-bold text-gray-900" id="total-matrimonios">-</p>
+            </div>
+            <div class="bg-green-100 rounded-full p-3">
+              <svg class="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-lg shadow p-6">
+          <div class="flex items-center">
+            <div class="flex-1">
+              <p class="text-sm font-medium text-gray-600">POCs este mes</p>
+              <p class="text-3xl font-bold text-gray-900" id="pocs-mes">-</p>
+            </div>
+            <div class="bg-purple-100 rounded-full p-3">
+              <svg class="w-8 h-8 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-lg shadow p-6">
+          <div class="flex items-center">
+            <div class="flex-1">
+              <p class="text-sm font-medium text-gray-600">Turnos asignados</p>
+              <p class="text-3xl font-bold text-gray-900" id="turnos-asignados">-</p>
+            </div>
+            <div class="bg-yellow-100 rounded-full p-3">
+              <svg class="w-8 h-8 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="bg-white rounded-lg shadow p-6">
+        <h2 class="text-xl font-bold text-gray-900 mb-4">Acciones Rápidas</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <a href="/admin/poc-dias" class="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center hover:border-blue-500 hover:bg-blue-50 transition">
+            <svg class="w-12 h-12 mx-auto mb-3 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+            </svg>
+            <p class="font-semibold text-gray-700">Crear POC Día</p>
+          </a>
+
+          <a href="/admin/publicadores" class="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center hover:border-green-500 hover:bg-green-50 transition">
+            <svg class="w-12 h-12 mx-auto mb-3 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"></path>
+            </svg>
+            <p class="font-semibold text-gray-700">Agregar Publicador</p>
+          </a>
+
+          <a href="/admin/asignaciones" class="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center hover:border-purple-500 hover:bg-purple-50 transition">
+            <svg class="w-12 h-12 mx-auto mb-3 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path>
+            </svg>
+            <p class="font-semibold text-gray-700">Gestionar Asignaciones</p>
+          </a>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const API_URL = 'http://localhost:3000';
+
+    interface Publicador {
+      id: number;
+      nombre: string;
+      tipo: string;
+    }
+
+    interface POCDia {
+      id: number;
+      fecha: string;
+      turnos: Turno[];
+    }
+
+    interface Turno {
+      id: number;
+      hora: string;
+      asignados: number[];
+    }
+
+    async function loadDashboardStats() {
+      try {
+        // Cargar publicadores
+        const pubRes = await fetch(`${API_URL}/api/publicadores`);
+        const publicadores: Publicador[] = await pubRes.json();
+
+        const totalPublicadoresEl = document.getElementById('total-publicadores');
+        if (totalPublicadoresEl) {
+          totalPublicadoresEl.textContent = publicadores.length.toString();
+        }
+
+        const matrimonios = publicadores.filter((p: Publicador) => p.tipo === 'matrimonio').length / 2;
+        const totalMatrimoniosEl = document.getElementById('total-matrimonios');
+        if (totalMatrimoniosEl) {
+          totalMatrimoniosEl.textContent = Math.floor(matrimonios).toString();
+        }
+
+        // Cargar POCs
+        const pocRes = await fetch(`${API_URL}/api/poc-dias`);
+        const pocs: POCDia[] = await pocRes.json();
+
+        const mesActual = new Date().getMonth();
+        const pocsEsteMes = pocs.filter((p: POCDia) => {
+          const fecha = new Date(p.fecha);
+          return fecha.getMonth() === mesActual;
+        });
+
+        const pocsMesEl = document.getElementById('pocs-mes');
+        if (pocsMesEl) {
+          pocsMesEl.textContent = pocsEsteMes.length.toString();
+        }
+
+        // Contar turnos asignados
+        let turnosAsignados = 0;
+        for (const poc of pocs) {
+          const detalle = await fetch(`${API_URL}/api/poc-dias/${poc.id}`);
+          const data: POCDia = await detalle.json();
+          turnosAsignados += data.turnos.filter((t: Turno) => t.asignados.length > 0).length;
+        }
+
+        const turnosAsignadosEl = document.getElementById('turnos-asignados');
+        if (turnosAsignadosEl) {
+          turnosAsignadosEl.textContent = turnosAsignados.toString();
+        }
+
+      } catch (error) {
+        console.error('Error cargando estadísticas:', error);
+      }
+    }
+
+    loadDashboardStats();
+  </script>
+</Layout>
